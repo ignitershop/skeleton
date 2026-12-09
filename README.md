@@ -55,7 +55,7 @@ Until the shop builds its own CSS, `php spark publish` (part of `app:init`) puts
 
 ## Country packs and add-ons
 
-IgniterShop assumes no country. A country pack brings the tax rates, payment QR codes, holidays, business identifiers and legal texts of one country, and add-ons bring integrations such as a payment gateway, a carrier or a search engine. Each is a Composer package that registers itself; after installing one, run `php spark app:init` again:
+IgniterShop assumes no country. A country pack brings the tax rates, payment QR codes, holidays, business identifiers and legal texts of one country, and add-ons bring integrations such as a payment gateway, a carrier or a search engine. Each is a Composer package that registers itself; after installing one, run `php spark app:init` again (the Slovak country pack and the add-ons are not published yet; they follow after IgniterShop 0.1):
 
 ```bash
 composer require ignitershop/country-sk     # Slovakia
