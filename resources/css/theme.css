@@ -1,0 +1,54 @@
+/*
+ * This shop's theme. Empty, the storefront wears IgniterShop's default
+ * theme (Inter, an ink scale and an electric blue accent). Uncomment and
+ * change what should look different, then run `composer css:build`
+ * (or `composer css:watch` while you work on it).
+ *
+ * Every token and switch is listed in the IgniterShop documentation,
+ * "Themes". Keep text at WCAG AA contrast (4.5:1) against its background.
+ */
+
+/*
+ * Fonts are self-hosted: put the files under public/assets/fonts/ (or
+ * publish them from a Composer package) and declare them here.
+ *
+@font-face {
+    font-family: "Example Serif";
+    font-display: swap;
+    src: url("../fonts/example-serif-latin-400-normal.woff2") format("woff2");
+}
+ */
+
+/*
+@theme {
+    --font-sans: "Example Serif", ui-serif, Georgia, serif;
+    --font-display: var(--font-sans);
+
+    --color-canvas: #faf7f2;
+    --color-surface: #ffffff;
+    --color-ink: #2b2420;
+    --color-ink-muted: #5c524b;
+
+    --color-accent: #7a3e1d;
+    --color-accent-strong: #5f2f15;
+    --color-on-accent: #ffffff;
+    --color-accent-ink: #7a3e1d;
+    --color-focus: #7a3e1d;
+
+    --color-band: #2b2420;
+    --color-on-band: #ffffff;
+
+    --radius-card: 0.25rem;
+    --radius-control: 0.25rem;
+}
+ */
+
+/*
+ * Theme switches: things that are not colours.
+ *
+:root {
+    --shop-heading-case: uppercase;
+    --shop-heading-tracking: 0.02em;
+    --shop-button-offset: 4px;
+}
+ */

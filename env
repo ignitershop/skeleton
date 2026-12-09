@@ -1,0 +1,94 @@
+#--------------------------------------------------------------------
+# Settings of this shop that differ per server. Copy this file to .env
+# (composer create-project does it and generates the encryption key) and
+# fill it in. Never commit .env: it holds passwords and the key.
+#
+# Every IgniterShop setting can be set here as `<config>.<property>`;
+# the IgniterShop documentation ("Configuration") lists them all.
+#--------------------------------------------------------------------
+
+#--------------------------------------------------------------------
+# ENVIRONMENT
+#--------------------------------------------------------------------
+
+# development for trying the shop locally (error details, the dev users
+# below, a local mail catcher); production on a server.
+CI_ENVIRONMENT = development
+
+#--------------------------------------------------------------------
+# APP
+#--------------------------------------------------------------------
+
+# Where the shop runs, with a trailing slash. `php spark serve` serves it
+# on http://localhost:8080/.
+app.baseURL = 'http://localhost:8080/'
+
+# Production: the host names the shop answers on, and HTTPS only.
+# app.allowedHostnames = 'shop.example'
+# app.forceGlobalSecureRequests = true
+
+#--------------------------------------------------------------------
+# DATABASE (MariaDB 10.6+ or MySQL 8.0.21+)
+#--------------------------------------------------------------------
+
+database.default.hostname = 127.0.0.1
+database.default.database = ignitershop
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+database.default.charset = utf8mb4
+database.default.DBCollat = utf8mb4_general_ci
+
+#--------------------------------------------------------------------
+# ENCRYPTION
+#--------------------------------------------------------------------
+
+# Encrypts stored secrets (the SMTP password of the mail settings, IBANs).
+# `php spark key:generate` writes it here; keep it when you move servers,
+# or those secrets cannot be read any more.
+# encryption.key =
+
+#--------------------------------------------------------------------
+# LOCAL DEVELOPMENT
+#--------------------------------------------------------------------
+
+# In development on this host, `php spark app:init` creates the users
+# superadmin, admin and customer (password: password123) and the login
+# page signs in as them with one click (only for a browser on this
+# machine). Empty turns it off.
+dev.host = localhost
+
+#--------------------------------------------------------------------
+# SHOP
+#--------------------------------------------------------------------
+
+# The name and logo can also be set in the admin, Settings › Shop.
+shop.name = 'My Shop'
+# shop.logo = 'assets/brand/logo.svg'
+
+# ISO 4217 code of the prices. Set it before the first order.
+currency.code = EUR
+
+#--------------------------------------------------------------------
+# E-MAIL
+#--------------------------------------------------------------------
+
+# In development the shop sends through a local mail catcher (Mailpit or
+# MailHog) on localhost:2525. Production needs a real SMTP server, here
+# or in the admin, Settings › E-mail. Staff logins ask for a code sent by
+# e-mail, so mail must work before the first staff member signs in.
+# email.fromEmail = 'shop@shop.example'
+# email.fromName = 'My Shop'
+# email.protocol = smtp
+# email.SMTPHost = smtp.example.com
+# email.SMTPPort = 587
+# email.SMTPUser =
+# email.SMTPPass =
+# email.SMTPCrypto = tls
+
+#--------------------------------------------------------------------
+# LOGGER
+#--------------------------------------------------------------------
+
+# logger.threshold = 4

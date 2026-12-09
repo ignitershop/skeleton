@@ -1,0 +1,9 @@
+# Product image renditions, written by the shop (IgniterShop\Catalog\Config\ProductImages).
+# Only .jpg and .webp files with random names live here: never run or list anything.
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(?i:php[0-9]?|phtml|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>

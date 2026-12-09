@@ -1,0 +1,35 @@
+# Secrets and settings of this server: never commit
+.env
+
+# Composer
+/vendor/
+
+# The Tailwind standalone CLI, downloaded by vendor/bin/tailwind
+/.bin/
+
+# Published by `php spark publish` (front-end libraries, IgniterShop's
+# scripts and styles) and built by `composer css:build`
+/public/assets/vendor/
+/public/assets/js/
+/public/assets/css/
+/public/assets/brand/ignitershop/
+
+# Product images and other uploads, written by the shop
+/public/media/*
+!/public/media/.htaccess
+
+# Runtime files (logs, sessions, cache, invoices, media originals): only
+# the folders' placeholders are committed
+/writable/**
+!/writable/*/
+!/writable/.htaccess
+!/writable/index.html
+!/writable/*/index.html
+
+# Tools and editors
+/build/
+.phpunit.result.cache
+.php-cs-fixer.cache
+.idea/
+.vscode/
+.DS_Store

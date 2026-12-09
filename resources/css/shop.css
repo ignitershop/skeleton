@@ -1,0 +1,23 @@
+/*
+ * Storefront styles: the Tailwind entry, built by `composer css:build`
+ * (IgniterShop's Tailwind standalone CLI, vendor/bin/tailwind) into
+ * public/assets/css/shop.css. Only storefront views are scanned; the admin
+ * has its own styles.
+ *
+ * The core styles and the default theme come from IgniterShop; this shop's
+ * look is theme.css, imported after them.
+ */
+@import "tailwindcss" source(none);
+
+@source "../../vendor/ignitershop/ignitershop/src/Core/Views/Layouts/shop.php";
+@source "../../vendor/ignitershop/ignitershop/src/*/Views/Shop/**/*.php";
+/* This shop's own storefront views */
+@source "../../app/Views/**/*.php";
+/*
+ * An add-on with storefront views needs its own line, as in its README;
+ * for the Packeta pickup point picker that is an @source of the folder
+ * vendor/ignitershop/packeta/src/Views/Shop, like the lines above.
+ */
+
+@import "../../vendor/ignitershop/ignitershop/resources/css/storefront.css";
+@import "./theme.css";
