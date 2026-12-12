@@ -20,7 +20,7 @@
     },
     "require": {
         "php": "^8.4",
-        "ignitershop/ignitershop": "^0.1"
+        "ignitershop/ignitershop": "^0.2"
     },
     "require-dev": {
         "codeigniter/phpstan-codeigniter": "^2.4",

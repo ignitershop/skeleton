@@ -76,6 +76,10 @@ dev.host = localhost
 # ISO 4217 code of the prices. Set it before the first order.
 currency.code = EUR
 
+# The account for bank transfer payments. Without an IBAN, here or in the
+# admin, Settings › Company details, bank transfer is not offered.
+# payments.bankIban = 'SK00 0000 0000 0000 0000 0000'
+
 #--------------------------------------------------------------------
 # E-MAIL
 #--------------------------------------------------------------------
