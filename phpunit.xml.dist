@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+    bootstrap="tests/bootstrap.php"
+    backupGlobals="false"
+    beStrictAboutOutputDuringTests="true"
+    colors="true"
+    executionOrder="random"
+    failOnRisky="true"
+    failOnWarning="true"
+    cacheDirectory="build/.phpunit.cache">
+    <testsuites>
+        <!-- What this shop defines on top of IgniterShop -->
+        <testsuite name="app">
+            <directory>./tests</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <server name="app.baseURL" value="https://example.com/"/>
+        <const name="HOMEPATH" value="./"/>
+        <const name="CONFIGPATH" value="./app/Config/"/>
+        <const name="PUBLICPATH" value="./public/"/>
+        <const name="TESTPATH" value="./tests/"/>
+        <env name="COMPOSER_DISABLE_XDEBUG_WARN" value="1"/>
+        <!--
+            The tests need MariaDB (or MySQL): IgniterShop's DatabaseTestCase
+            does not run on SQLite. The machine's connection comes from the
+            environment, in the underscore form Composer passes on:
+            database_tests_hostname, _port, _database, _username, _password.
+            Do not put database.tests.* into .env: the dotted names win.
+        -->
+        <env name="database_tests_DBDriver" value="MySQLi"/>
+        <env name="database_tests_charset" value="utf8mb4"/>
+        <env name="database_tests_DBCollat" value="utf8mb4_general_ci"/>
+        <env name="database_tests_strictOn" value="true"/>
+    </php>
+    <source>
+        <include>
+            <directory suffix=".php">./app/</directory>
+        </include>
+        <exclude>
+            <directory suffix=".php">./app/Config</directory>
+            <directory suffix=".php">./app/Views</directory>
+        </exclude>
+    </source>
+</phpunit>
