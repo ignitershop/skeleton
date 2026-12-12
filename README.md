@@ -71,6 +71,27 @@ php spark app:init
 
 An add-on with storefront views also needs its line in `resources/css/shop.css` (see its README), then `composer css:build`.
 
+## Tests and checks
+
+The skeleton comes with the checks IgniterShop and its add-ons use, with the shared rules from `vendor/ignitershop/ignitershop/src/Testing` (coding standard, PHPStan, Rector):
+
+```bash
+composer ci        # composer.json normalized, tests, coding standard, static analysis
+composer test      # PHPUnit only (tests/)
+composer cs-fix    # fix the coding standard
+composer rector-fix
+```
+
+The tests run in this shop's own `app/` and need MariaDB or MySQL, as IgniterShop's `DatabaseTestCase` does not run on SQLite. Give them an empty database in the environment, in the underscore form (Composer drops variable names with a dot, and `database.tests.*` in `.env` would win over everything):
+
+```bash
+export database_tests_hostname=127.0.0.1 database_tests_database=myshop_test \
+       database_tests_username=root database_tests_password=
+composer ci
+```
+
+`tests/App/AppConfigTest.php` is a first example; add the shop's own checks next to it. A test that needs the database extends `IgniterShop\Testing\DatabaseTestCase`.
+
 ## Going live
 
 - `CI_ENVIRONMENT = production`, `app.baseURL` with HTTPS, `app.allowedHostnames`, `app.forceGlobalSecureRequests = true` in `.env`

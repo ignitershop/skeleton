@@ -1,0 +1,15 @@
+includes:
+	- phar://vendor/phpstan/phpstan/phpstan.phar/conf/bleedingEdge.neon
+	# The rules IgniterShop and its packages share
+	- vendor/ignitershop/ignitershop/src/Testing/phpstan.neon
+
+parameters:
+	paths:
+		- app/
+		- tests/
+	# This shop's app/, not the throwaway one of a package on its own
+	bootstrapFiles:
+		- vendor/codeigniter4/framework/system/Test/bootstrap.php
+	excludePaths:
+		- app/Config/*
+		- app/Views/*
