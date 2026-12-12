@@ -17,7 +17,11 @@ composer create-project ignitershop/skeleton myshop
 cd myshop
 ```
 
-`create-project` copies `env` to `.env` and writes a new encryption key into it. Open `.env` and set the database connection (`database.default.*`); the defaults run the shop locally in development on `http://localhost:8080/`. Then:
+`create-project` copies `env` to `.env` and writes a new encryption key into it. Open `.env` and set the database connection (`database.default.*`); the defaults run the shop locally in development on `http://localhost:8080/`.
+
+Before the first `app:init`, set the shop's language and time zone in `app/Config/Registrar.php` (`App()`) and require the country pack, if you use one (see [Country packs and add-ons](#country-packs-and-add-ons)). `app:init` seeds the legal pages, payment and shipping methods in the language valid at that moment, and the country pack brings their texts in its language; a later `app:init` does not change records that exist, so switching the language afterwards leaves the seeded texts in the old one.
+
+A key set in `.env` wins over `app/Config/Registrar.php` (CodeIgniter applies the registrars first and `.env` after them), so keep each setting in one of the two. Then:
 
 ```bash
 php spark app:init       # publish the assets, create the tables, seed the base data
