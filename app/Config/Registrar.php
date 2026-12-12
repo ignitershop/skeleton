@@ -17,7 +17,9 @@ namespace Config;
  * default. `php spark config:check <Name>` shows the result.
  *
  * Settings that differ per server (base URL, database, mail) go into .env
- * instead.
+ * instead. A key set in .env wins over this file: CodeIgniter applies the
+ * registrars first and .env after them, so a value here has no effect while
+ * .env sets the same key.
  */
 class Registrar
 {
@@ -30,6 +32,10 @@ class Registrar
      *     'supportedLocales' => ['sk'],
      *
      * More languages are switched on in the admin, Settings › Languages.
+     *
+     * Set the language before the first `php spark app:init`: it seeds the
+     * legal pages, payment and shipping methods in the language valid then,
+     * and a later app:init does not touch existing records.
      *
      * @return array<string, mixed>
      */

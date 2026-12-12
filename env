@@ -5,6 +5,9 @@
 #
 # Every IgniterShop setting can be set here as `<config>.<property>`;
 # the IgniterShop documentation ("Configuration") lists them all.
+#
+# A key set here wins over app/Config/Registrar.php: CodeIgniter applies
+# the registrars first and .env after them. Keep a setting in one place.
 #--------------------------------------------------------------------
 
 #--------------------------------------------------------------------
@@ -56,15 +59,18 @@ database.default.DBCollat = utf8mb4_general_ci
 # In development on this host, `php spark app:init` creates the users
 # superadmin, admin and customer (password: password123) and the login
 # page signs in as them with one click (only for a browser on this
-# machine). Empty turns it off.
+# machine). Empty turns it off. Set here, it wins over Dev() in
+# app/Config/Registrar.php.
 dev.host = localhost
 
 #--------------------------------------------------------------------
 # SHOP
 #--------------------------------------------------------------------
 
-# The name and logo can also be set in the admin, Settings › Shop.
-shop.name = 'My Shop'
+# The name and logo can also be set in the admin, Settings › Shop, or
+# in Shop() of app/Config/Registrar.php; set here, they win over the
+# Registrar.
+# shop.name = 'My Shop'
 # shop.logo = 'assets/brand/logo.svg'
 
 # ISO 4217 code of the prices. Set it before the first order.
